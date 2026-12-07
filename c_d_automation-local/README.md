@@ -19,6 +19,11 @@ bash stop.sh
 `.claude/launch.json` has the same two servers for Claude Code's preview (`api-demo-linux`,
 `frontend-demo`) when this folder is the project root.
 
+## Standalone demo HTML
+
+See [static-demo/README.md](static-demo/README.md): a single HTML file of the frontend with a
+simulated API, to send to prospects.
+
 ## What differs from upstream's instructions, and why
 
 | Upstream (Windows + Docker) | Here | Why |
