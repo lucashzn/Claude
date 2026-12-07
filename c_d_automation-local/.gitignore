@@ -1,3 +1,5 @@
 upstream/
 logs/
 screenshots/
+static-demo/.build/
+static-demo/out/screens/
