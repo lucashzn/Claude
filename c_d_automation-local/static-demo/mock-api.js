@@ -5,6 +5,16 @@
 // State lives in sessionStorage: it survives a reload and resets when the tab is closed.
 (function () {
   "use strict";
+  // Sandboxed viewers (e.g. a claude.ai artifact) may block sessionStorage; the app needs it to
+  // keep the demo login, so fall back to an in-memory store.
+  try { sessionStorage.setItem("cda-teste", "1"); sessionStorage.removeItem("cda-teste"); }
+  catch (e) {
+    var mem = {};
+    var loja = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); },
+      removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function (i) { return Object.keys(mem)[i] || null; },
+      get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, "sessionStorage", { value: loja, configurable: true }); } catch (e2) { /* nothing else to do */ }
+  }
   var API = "http://localhost:8000";
   var CHAVE_ESTADO = "cda-demo-estado-v1";
   var ORG_NOME = "Distribuidora Horizonte";

@@ -53,6 +53,8 @@ if (fontes) {
   }
 }
 
+html = html.replace(/(<title>[^<]*<\/title>)/, (t) => `${t}\n    <meta name="claude:search" content="Interactive demo of a B2B sales prospecting platform: AI agents find and score buyer companies, a coordinator triages them by tier, and sellers take the approved ones. Pick a demo user and click through campaigns, triage boards, approach sheets and the audit log. Dark dashboard with red accents; all data is fictitious." />`);
+
 let mock = readFileSync(join(aqui, "mock-api.js"), "utf8");
 if (process.argv[2]) mock = mock.replace(/var ORG_NOME = "[^"]*";/, `var ORG_NOME = ${JSON.stringify(process.argv[2])};`);
 html = html.replace("</head>", () => `<script>${mock}</script>\n</head>`);
